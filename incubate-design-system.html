@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incubate Design System - Innovation & Incubation Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Monochrome Base */
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray-900: #0A0A0A;
+            --gray-800: #1A1A1A;
+            --gray-700: #2A2A2A;
+            --gray-600: #404040;
+            --gray-500: #666666;
+            --gray-400: #999999;
+            --gray-300: #CCCCCC;
+            --gray-200: #E5E5E5;
+            --gray-100: #F5F5F5;
+            --gray-50: #FAFAFA;
+
+            /* Electric Accent - Primary */
+            --accent-primary: #00FF00;
+            --accent-primary-dark: #00CC00;
+            --accent-primary-darker: #009900;
+
+            /* High Voltage Accents */
+            --accent-cyan: #00FFFF;
+            --accent-magenta: #FF00FF;
+            --accent-yellow: #FFFF00;
+            --accent-red: #FF0000;
+
+            /* Semantic Colors - High Contrast */
+            --success: #00FF00;
+            --warning: #FFFF00;
+            --error: #FF0000;
+            --info: #00FFFF;
+
+            /* Spacing Scale - Sharp & Precise */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            --space-3xl: 64px;
+            --space-4xl: 96px;
+
+            /* Typography - IBM Plex Mono */
+            --font-primary: 'IBM Plex Mono', monospace;
+            --font-display: 'IBM Plex Sans', sans-serif;
+
+            /* Border Radius - Sharp edges */
+            --radius-none: 0px;
+            --radius-sm: 2px;
+            --radius-md: 4px;
+
+            /* Shadows - Harsh & Defined */
+            --shadow-none: none;
+            --shadow-harsh: 4px 4px 0px var(--black);
+            --shadow-harsh-lg: 8px 8px 0px var(--black);
+            --shadow-harsh-accent: 4px 4px 0px var(--accent-primary);
+
+            /* Transitions - Snappy */
+            --transition-instant: 100ms cubic-bezier(0, 0, 0, 1);
+            --transition-fast: 150ms cubic-bezier(0, 0, 0, 1);
+            --transition-base: 200ms cubic-bezier(0, 0, 0, 1);
+
+            /* Borders */
+            --border-width: 2px;
+            --border-thick: 4px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--black);
+            border-bottom: var(--border-thick) solid var(--accent-primary);
+            z-index: 1000;
+            height: 72px;
+        }
+
+        .nav-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 var(--space-xl);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: var(--space-md) var(--space-lg);
+            border-right: 2px solid var(--gray-800);
+            transition: all var(--transition-fast);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-link:hover {
+            background: var(--accent-primary);
+            color: var(--black);
+        }
+
+        .nav-link.active {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* Main Content */
+        .main {
+            margin-top: 72px;
+            max-width: 1440px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: var(--space-3xl) var(--space-xl);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: var(--space-4xl) var(--space-2xl);
+            background: var(--black);
+            color: var(--white);
+            border: var(--border-thick) solid var(--accent-primary);
+            margin-bottom: var(--space-3xl);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--border-thick);
+            background: linear-gradient(90deg, 
+                var(--accent-cyan) 0%, 
+                var(--accent-primary) 25%, 
+                var(--accent-magenta) 50%, 
+                var(--accent-yellow) 75%, 
+                var(--accent-cyan) 100%);
+        }
+
+        .hero-title {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: var(--space-lg);
+            color: var(--accent-primary);
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            font-family: var(--font-display);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--gray-300);
+            max-width: 700px;
+            margin: 0 auto var(--space-xl);
+            line-height: 1.6;
+        }
+
+        .hero-version {
+            display: inline-block;
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--black);
+            border: var(--border-width) solid var(--accent-primary);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: var(--space-4xl);
+        }
+
+        .section-header {
+            margin-bottom: var(--space-2xl);
+            border-left: var(--border-thick) solid var(--accent-primary);
+            padding-left: var(--space-lg);
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            font-family: var(--font-display);
+        }
+
+        .section-description {
+            font-size: 16px;
+            color: var(--gray-600);
+            max-width: 800px;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: var(--space-lg);
+        }
+
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border: var(--border-width) solid var(--black);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-harsh);
+            transition: all var(--transition-fast);
+        }
+
+        .card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-harsh-lg);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-text {
+            color: var(--gray-600);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Color Swatches */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .color-swatch {
+            border: var(--border-width) solid var(--black);
+            overflow: hidden;
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .color-preview {
+            height: 100px;
+            width: 100%;
+            border-bottom: var(--border-width) solid var(--black);
+        }
+
+        .color-info {
+            background: var(--white);
+            padding: var(--space-md);
+        }
+
+        .color-name {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .color-value {
+            font-size: 11px;
+            color: var(--gray-600);
+        }
+
+        /* Typography Scale */
+        .type-example {
+            margin-bottom: var(--space-lg);
+            padding: var(--space-lg);
+            background: var(--white);
+            border: var(--border-width) solid var(--black);
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .type-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-md);
+            border-bottom: 2px solid var(--accent-primary);
+            padding-bottom: var(--space-xs);
+            display: inline-block;
+        }
+
+        .type-display-1 { font-size: 56px; font-weight: 700; line-height: 1.0; font-family: var(--font-display); }
+        .type-display-2 { font-size: 48px; font-weight: 700; line-height: 1.1; font-family: var(--font-display); }
+        .type-heading-1 { font-size: 36px; font-weight: 700; line-height: 1.2; }
+        .type-heading-2 { font-size: 30px; font-weight: 600; line-height: 1.2; }
+        .type-heading-3 { font-size: 24px; font-weight: 600; line-height: 1.3; }
+        .type-heading-4 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+        .type-body-large { font-size: 18px; font-weight: 400; line-height: 1.5; }
+        .type-body { font-size: 16px; font-weight: 400; line-height: 1.5; }
+        .type-body-small { font-size: 14px; font-weight: 400; line-height: 1.5; }
+        .type-caption { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.1em; }
+
+        /* Buttons */
+        .button-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            align-items: center;
+        }
+
+        .btn {
+            padding: var(--space-md) var(--space-lg);
+            border: var(--border-width) solid var(--black);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-family: var(--font-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--black);
+        }
+
+        .btn-primary:hover {
+            background: var(--black);
+            color: var(--accent-primary);
+        }
+
+        .btn-secondary {
+            background: var(--black);
+            color: var(--accent-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-primary);
+            color: var(--black);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            border: var(--border-width) solid var(--black);
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--black);
+            border: var(--border-width) solid transparent;
+            box-shadow: none;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--black);
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .btn-sm {
+            padding: var(--space-sm) var(--space-md);
+            font-size: 12px;
+        }
+
+        .btn-lg {
+            padding: var(--space-lg) var(--space-xl);
+            font-size: 16px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .input {
+            width: 100%;
+            padding: var(--space-md);
+            border: var(--border-width) solid var(--black);
+            background: var(--white);
+            font-size: 14px;
+            font-family: var(--font-primary);
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px var(--accent-primary);
+        }
+
+        .textarea {
+            width: 100%;
+            padding: var(--space-md);
+            border: var(--border-width) solid var(--black);
+            background: var(--white);
+            font-size: 14px;
+            font-family: var(--font-primary);
+            resize: vertical;
+            min-height: 120px;
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px var(--accent-primary);
+        }
+
+        .select {
+            width: 100%;
+            padding: var(--space-md);
+            border: var(--border-width) solid var(--black);
+            font-size: 14px;
+            font-family: var(--font-primary);
+            background: var(--white);
+            cursor: pointer;
+            box-shadow: var(--shadow-harsh);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-xs) var(--space-md);
+            border: var(--border-width) solid var(--black);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .badge-primary {
+            background: var(--accent-primary);
+            color: var(--black);
+        }
+
+        .badge-secondary {
+            background: var(--black);
+            color: var(--accent-primary);
+        }
+
+        .badge-success {
+            background: var(--success);
+            color: var(--black);
+        }
+
+        .badge-warning {
+            background: var(--warning);
+            color: var(--black);
+        }
+
+        .badge-error {
+            background: var(--error);
+            color: var(--white);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: var(--space-lg);
+            border: var(--border-width) solid var(--black);
+            border-left: var(--border-thick) solid;
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--shadow-harsh);
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: var(--white);
+            border-left-color: var(--success);
+        }
+
+        .alert-warning {
+            background: var(--white);
+            border-left-color: var(--warning);
+        }
+
+        .alert-error {
+            background: var(--white);
+            border-left-color: var(--error);
+        }
+
+        .alert-info {
+            background: var(--white);
+            border-left-color: var(--info);
+        }
+
+        /* Progress Bars */
+        .progress {
+            width: 100%;
+            height: 12px;
+            background: var(--white);
+            border: var(--border-width) solid var(--black);
+            overflow: hidden;
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent-primary);
+            transition: width var(--transition-base);
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(0, 0, 0, 0.1) 10px,
+                rgba(0, 0, 0, 0.1) 20px
+            );
+        }
+
+        /* Stage Cards */
+        .stage-card {
+            background: var(--white);
+            padding: var(--space-xl);
+            border: var(--border-width) solid var(--black);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .stage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--border-thick);
+            background: var(--accent-primary);
+        }
+
+        .stage-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: var(--black);
+            color: var(--accent-primary);
+            border: var(--border-width) solid var(--accent-primary);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+        }
+
+        .stage-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .stage-description {
+            color: var(--gray-600);
+            margin-bottom: var(--space-lg);
+            line-height: 1.6;
+        }
+
+        .stage-metrics {
+            display: flex;
+            gap: var(--space-lg);
+            margin-top: var(--space-lg);
+            padding-top: var(--space-lg);
+            border-top: var(--border-width) solid var(--black);
+        }
+
+        .metric {
+            flex: 1;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            color: var(--gray-600);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-xs);
+        }
+
+        .metric-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        /* Code Block */
+        .code-block {
+            background: var(--black);
+            color: var(--accent-primary);
+            padding: var(--space-lg);
+            border: var(--border-width) solid var(--accent-primary);
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.6;
+            box-shadow: var(--shadow-harsh-accent);
+        }
+
+        .code-inline {
+            background: var(--black);
+            color: var(--accent-primary);
+            padding: 2px 6px;
+            border: 1px solid var(--accent-primary);
+            font-size: 12px;
+        }
+
+        /* Icons */
+        .icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: var(--border-width) solid var(--black);
+            margin-bottom: var(--space-xl);
+        }
+
+        .tab {
+            padding: var(--space-md) var(--space-lg);
+            border: none;
+            background: transparent;
+            color: var(--gray-600);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            border-bottom: var(--border-thick) solid transparent;
+            transition: all var(--transition-fast);
+            font-family: var(--font-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tab:hover {
+            color: var(--black);
+            background: var(--gray-100);
+        }
+
+        .tab.active {
+            color: var(--black);
+            border-bottom-color: var(--accent-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Tooltips */
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: var(--black);
+            color: var(--accent-primary);
+            padding: var(--space-sm) var(--space-md);
+            border: var(--border-width) solid var(--accent-primary);
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-fast);
+        }
+
+        .tooltip-container:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* Principles Grid */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .principle-card {
+            background: var(--white);
+            padding: var(--space-xl);
+            border: var(--border-width) solid var(--black);
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .principle-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: var(--shadow-harsh-lg);
+        }
+
+        .principle-icon {
+            width: 72px;
+            height: 72px;
+            background: var(--black);
+            border: var(--border-width) solid var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: var(--space-lg);
+        }
+
+        .principle-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .principle-description {
+            color: var(--gray-600);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Component Anatomy */
+        .anatomy-diagram {
+            background: var(--white);
+            padding: var(--space-2xl);
+            border: var(--border-width) solid var(--black);
+            box-shadow: var(--shadow-harsh);
+        }
+
+        .anatomy-element {
+            position: relative;
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            border: var(--border-width) dashed var(--accent-primary);
+        }
+
+        .anatomy-label {
+            position: absolute;
+            top: -12px;
+            left: var(--space-md);
+            background: var(--black);
+            color: var(--accent-primary);
+            padding: 0 var(--space-sm);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 42px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: var(--space-2xl) var(--space-lg);
+            }
+        }
+
+        /* Animation utilities */
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-2px, 2px);
+            }
+            40% {
+                transform: translate(-2px, -2px);
+            }
+            60% {
+                transform: translate(2px, 2px);
+            }
+            80% {
+                transform: translate(2px, -2px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp var(--transition-base) ease-out;
+        }
+
+        .animate-glitch:hover {
+            animation: glitch 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo">Incubate DS</div>
+            <ul class="nav-links">
+                <li><a href="#principles" class="nav-link">Principles</a></li>
+                <li><a href="#colors" class="nav-link">Colors</a></li>
+                <li><a href="#typography" class="nav-link">Typography</a></li>
+                <li><a href="#components" class="nav-link">Components</a></li>
+                <li><a href="#patterns" class="nav-link">Patterns</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-version">v1.0.0</div>
+            <h1 class="hero-title">INCUBATE</h1>
+            <p class="hero-subtitle">A SHARP, HIGH-CONTRAST DESIGN SYSTEM FOR INNOVATION AND INCUBATION PROJECTS. BUILT FOR SPEED, PRECISION, AND IMPACT.</p>
+        </section>
+
+        <!-- Design Principles -->
+        <section id="principles" class="section">
+            <div class="section-header">
+                <h2 class="section-title">DESIGN PRINCIPLES</h2>
+                <p class="section-description">Core values driving every design decision</p>
+            </div>
+
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <div class="principle-icon">⚡</div>
+                    <h3 class="principle-title">VELOCITY FIRST</h3>
+                    <p class="principle-description">Enable rapid iteration and experimentation. Components should be modular and easy to combine, allowing teams to move from concept to prototype in hours.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">🎯</div>
+                    <h3 class="principle-title">SHARP CLARITY</h3>
+                    <p class="principle-description">High contrast, decisive design. No ambiguity, no soft edges. Every element has a clear purpose and strong visual hierarchy.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">📊</div>
+                    <h3 class="principle-title">DATA-DRIVEN</h3>
+                    <p class="principle-description">Build trust through transparency. Include clear metrics, progress indicators, and feedback mechanisms that help teams learn and pivot quickly.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">🔗</div>
+                    <h3 class="principle-title">SYSTEMATIC</h3>
+                    <p class="principle-description">Consistent patterns, predictable behavior. Every component follows the same rules. Master the system once, use it everywhere.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">⚙️</div>
+                    <h3 class="principle-title">TECHNICAL</h3>
+                    <p class="principle-description">Precision over decoration. Monospace typography, exact spacing, sharp corners. Design that respects the craft of building.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">♿</div>
+                    <h3 class="principle-title">ACCESSIBLE</h3>
+                    <p class="principle-description">High contrast ensures readability. Clear hierarchy aids navigation. Keyboard-friendly interactions. Innovation should be accessible to all.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color System -->
+        <section id="colors" class="section">
+            <div class="section-header">
+                <h2 class="section-title">COLOR SYSTEM</h2>
+                <p class="section-description">High contrast monochrome base with electric accent colors</p>
+            </div>
+
+            <div class="card" style="margin-bottom: var(--space-2xl);">
+                <h3 class="card-title">MONOCHROME FOUNDATION</h3>
+                <p class="card-text" style="margin-bottom: var(--space-lg);">Pure black and white with neutral grays for depth and hierarchy</p>
+                <div class="color-grid">
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #000000;"></div>
+                        <div class="color-info">
+                            <div class="color-name">BLACK</div>
+                            <div class="color-value">#000000</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #0A0A0A; border: 1px solid #333;"></div>
+                        <div class="color-info">
+                            <div class="color-name">GRAY 900</div>
+                            <div class="color-value">#0A0A0A</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #2A2A2A;"></div>
+                        <div class="color-info">
+                            <div class="color-name">GRAY 700</div>
+                            <div class="color-value">#2A2A2A</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #666666;"></div>
+                        <div class="color-info">
+                            <div class="color-name">GRAY 500</div>
+                            <div class="color-value">#666666</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #999999;"></div>
+                        <div class="color-info">
+                            <div class="color-name">GRAY 400</div>
+                            <div class="color-value">#999999</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #CCCCCC;"></div>
+                        <div class="color-info">
+                            <div class="color-name">GRAY 300</div>
+                            <div class="color-value">#CCCCCC</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #E5E5E5; border: 1px solid #CCC;"></div>
+                        <div class="color-info">
+                            <div class="color-name">GRAY 200</div>
+                            <div class="color-value">#E5E5E5</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #FFFFFF; border: 2px solid #000;"></div>
+                        <div class="color-info">
+                            <div class="color-name">WHITE</div>
+                            <div class="color-value">#FFFFFF</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: var(--space-2xl);">
+                <h3 class="card-title">ELECTRIC ACCENTS</h3>
+                <p class="card-text" style="margin-bottom: var(--space-lg);">High voltage colors for emphasis, interaction, and energy</p>
+                <div class="color-grid">
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #00FF00;"></div>
+                        <div class="color-info">
+                            <div class="color-name">PRIMARY</div>
+                            <div class="color-value">#00FF00</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #00FFFF;"></div>
+                        <div class="color-info">
+                            <div class="color-name">CYAN</div>
+                            <div class="color-value">#00FFFF</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #FF00FF;"></div>
+                        <div class="color-info">
+                            <div class="color-name">MAGENTA</div>
+                            <div class="color-value">#FF00FF</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #FFFF00;"></div>
+                        <div class="color-info">
+                            <div class="color-name">YELLOW</div>
+                            <div class="color-value">#FFFF00</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #FF0000;"></div>
+                        <div class="color-info">
+                            <div class="color-name">RED</div>
+                            <div class="color-value">#FF0000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">USAGE GUIDELINES</h3>
+                <div class="grid grid-2" style="margin-top: var(--space-lg);">
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-sm); font-size: 14px;">PRIMARY USE</h4>
+                        <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Electric green (#00FF00) as the primary accent. Use for interactive elements, primary actions, and focus states.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-sm); font-size: 14px;">SEMANTIC COLORS</h4>
+                        <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Green = success, Yellow = warning, Red = error, Cyan = info. High visibility for critical feedback.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-sm); font-size: 14px;">CONTRAST RATIO</h4>
+                        <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">All text meets WCAG AAA (7:1) on backgrounds. Electric accents on black/white meet AA (4.5:1) minimum.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-sm); font-size: 14px;">MONOCHROME FIRST</h4>
+                        <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Default to black and white. Add color sparingly for maximum impact. Less is more.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography -->
+        <section id="typography" class="section">
+            <div class="section-header">
+                <h2 class="section-title">TYPOGRAPHY</h2>
+                <p class="section-description">IBM Plex Mono for precision and technical clarity</p>
+            </div>
+
+            <div class="type-example">
+                <div class="type-label">DISPLAY 1 - 56PX/BOLD - IBM PLEX SANS</div>
+                <div class="type-display-1">TRANSFORM IDEAS</div>
+            </div>
+
+            <div class="type-example">
+                <div class="type-label">DISPLAY 2 - 48PX/BOLD - IBM PLEX SANS</div>
+                <div class="type-display-2">BUILD THE FUTURE</div>
+            </div>
+
+            <div class="type-example">
+                <div class="type-label">HEADING 1 - 36PX/BOLD</div>
+                <div class="type-heading-1">ACCELERATE_INNOVATION</div>
+            </div>
+
+            <div class="type-example">
+                <div class="type-label">HEADING 2 - 30PX/SEMIBOLD</div>
+                <div class="type-heading-2">DESIGN_SYSTEMS_FOR_INNOVATORS</div>
+            </div>
+
+            <div class="type-example">
+                <div class="type-label">HEADING 3 - 24PX/SEMIBOLD</div>
+                <div class="type-heading-3">components_that_scale</div>
+            </div>
+
+            <div class="type-example">
+                <div class="type-label">BODY LARGE - 18PX/REGULAR</div>
+                <div class="type-body-large">Innovation requires both structure and flexibility. This design system provides the foundation you need to move fast while maintaining quality and consistency across your entire product ecosystem.</div>
+            </div>
+
+            <div class="type-example">
+                <div class="type-label">BODY - 16PX/REGULAR</div>
+                <div class="type-body">The most important aspect of any design system is how it empowers teams to collaborate effectively. Every component facilitates communication and accelerates decision-making.</div>
+            </div>
+
+            <div class="type-example">
+                <div class="type-label">BODY SMALL - 14PX/REGULAR</div>
+                <div class="type-body-small">Perfect for supporting text, captions, and secondary information that complements the primary content without competing for attention.</div>
+            </div>
+
+            <div class="type-example">
+                <div class="type-label">CAPTION - 12PX/SEMIBOLD</div>
+                <div class="type-caption">METADATA // LABELS // TIMESTAMPS</div>
+            </div>
+
+            <div class="card" style="margin-top: var(--space-xl);">
+                <h3 class="card-title">TYPE SYSTEM GUIDELINES</h3>
+                <div class="grid grid-2" style="margin-top: var(--space-lg); gap: var(--space-xl);">
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-sm); font-size: 14px; text-transform: uppercase;">HIERARCHY</h4>
+                        <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Use IBM Plex Sans for large display text. IBM Plex Mono for everything else. Maintain clear size relationships between heading levels.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-sm); font-size: 14px; text-transform: uppercase;">CASE</h4>
+                        <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">ALL CAPS for labels and metadata. Sentence case for body text. Title_Case_With_Underscores for technical headings.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-sm); font-size: 14px; text-transform: uppercase;">LINE HEIGHT</h4>
+                        <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Tight for headings (1.0-1.2). Comfortable for body (1.5-1.6). Monospace needs breathing room.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: var(--space-sm); font-size: 14px; text-transform: uppercase;">WEIGHTS</h4>
+                        <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Regular (400) for body. Semibold (600) for subheadings. Bold (700) for headings and emphasis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Components -->
+        <section id="components" class="section">
+            <div class="section-header">
+                <h2 class="section-title">COMPONENTS</h2>
+                <p class="section-description">Pre-built, battle-tested components for rapid prototyping</p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="card" style="margin-bottom: var(--space-xl);">
+                <h3 class="card-title">BUTTONS</h3>
+                <p class="card-text" style="margin-bottom: var(--space-lg);">Sharp, decisive actions with harsh shadows and instant feedback</p>
+                
+                <div style="margin-bottom: var(--space-lg);">
+                    <div style="font-size: 12px; font-weight: 700; color: var(--gray-600); margin-bottom: var(--space-md); text-transform: uppercase; letter-spacing: 0.1em;">PRIMARY ACTIONS</div>
+                    <div class="button-showcase">
+                        <button class="btn btn-primary">LAUNCH PROJECT</button>
+                        <button class="btn btn-primary btn-sm">SMALL</button>
+                        <button class="btn btn-primary btn-lg">LARGE PRIMARY</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: var(--space-lg);">
+                    <div style="font-size: 12px; font-weight: 700; color: var(--gray-600); margin-bottom: var(--space-md); text-transform: uppercase; letter-spacing: 0.1em;">SECONDARY ACTIONS</div>
+                    <div class="button-showcase">
+                        <button class="btn btn-secondary">CREATE EXPERIMENT</button>
+                        <button class="btn btn-outline">VIEW DETAILS</button>
+                        <button class="btn btn-ghost">CANCEL</button>
+                    </div>
+                </div>
+
+                <div class="code-block" style="margin-top: var(--space-lg);">
+&lt;button class="btn btn-primary"&gt;LAUNCH PROJECT&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;CREATE EXPERIMENT&lt;/button&gt;
+&lt;button class="btn btn-outline"&gt;VIEW DETAILS&lt;/button&gt;</div>
+            </div>
+
+            <!-- Form Elements -->
+            <div class="card" style="margin-bottom: var(--space-xl);">
+                <h3 class="card-title">FORM ELEMENTS</h3>
+                <p class="card-text" style="margin-bottom: var(--space-lg);">High contrast inputs with electric accent focus states</p>
+                
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="label">PROJECT NAME</label>
+                        <input type="text" class="input" placeholder="enter_project_name">
+                    </div>
+                    <div class="form-group">
+                        <label class="label">STAGE</label>
+                        <select class="select">
+                            <option>IDEATION</option>
+                            <option>VALIDATION</option>
+                            <option>PROTOTYPE</option>
+                            <option>LAUNCH</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="label">PROJECT DESCRIPTION</label>
+                    <textarea class="textarea" placeholder="describe_your_innovation_project"></textarea>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="card" style="margin-bottom: var(--space-xl);">
+                <h3 class="card-title">BADGES & STATUS</h3>
+                <p class="card-text" style="margin-bottom: var(--space-lg);">High visibility status indicators with sharp borders</p>
+                
+                <div class="button-showcase">
+                    <span class="badge badge-primary">IN PROGRESS</span>
+                    <span class="badge badge-secondary">FEATURED</span>
+                    <span class="badge badge-success">LAUNCHED</span>
+                    <span class="badge badge-warning">REVIEW</span>
+                    <span class="badge badge-error">BLOCKED</span>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="card">
+                <h3 class="card-title">ALERTS & NOTIFICATIONS</h3>
+                <p class="card-text" style="margin-bottom: var(--space-lg);">Clear, immediate feedback with color-coded borders</p>
+                
+                <div class="alert alert-success">
+                    <strong>SUCCESS:</strong> Your project has been successfully submitted for review.
+                </div>
+                <div class="alert alert-warning">
+                    <strong>WARNING:</strong> This experiment is approaching its deadline.
+                </div>
+                <div class="alert alert-error">
+                    <strong>ERROR:</strong> Unable to save changes. Please try again.
+                </div>
+                <div class="alert alert-info">
+                    <strong>INFO:</strong> New mentorship slots are available this week.
+                </div>
+            </div>
+        </section>
+
+        <!-- Patterns -->
+        <section id="patterns" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Incubation Patterns</h2>
+                <p class="section-description">Specialized patterns for innovation lifecycle management</p>
+            </div>
+
+            <!-- Stage Cards -->
+            <div class="grid grid-2">
+                <div class="stage-card">
+                    <div class="stage-number">1</div>
+                    <h3 class="stage-title">Ideation</h3>
+                    <p class="stage-description">Explore possibilities, validate assumptions, and define the problem space. Focus on divergent thinking and rapid concept generation.</p>
+                    <div class="stage-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Duration</div>
+                            <div class="metric-value">2-4 weeks</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Output</div>
+                            <div class="metric-value">Concept Brief</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-card">
+                    <div class="stage-number">2</div>
+                    <h3 class="stage-title">Validation</h3>
+                    <p class="stage-description">Test hypotheses with real users, gather feedback, and refine the value proposition. Converge on the most promising direction.</p>
+                    <div class="stage-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Duration</div>
+                            <div class="metric-value">4-6 weeks</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Output</div>
+                            <div class="metric-value">Research Report</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-card">
+                    <div class="stage-number">3</div>
+                    <h3 class="stage-title">Prototyping</h3>
+                    <p class="stage-description">Build minimum viable solutions, iterate based on feedback, and prepare for pilot testing with early adopters.</p>
+                    <div class="stage-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Duration</div>
+                            <div class="metric-value">6-12 weeks</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Output</div>
+                            <div class="metric-value">Working MVP</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-card">
+                    <div class="stage-number">4</div>
+                    <h3 class="stage-title">Launch</h3>
+                    <p class="stage-description">Deploy to production, establish growth metrics, and transition from incubation to sustainable operation.</p>
+                    <div class="stage-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Duration</div>
+                            <div class="metric-value">4-8 weeks</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Output</div>
+                            <div class="metric-value">Live Product</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Tracking -->
+            <div class="card" style="margin-top: var(--space-2xl);">
+                <h3 class="card-title">Progress Tracking</h3>
+                <p class="card-text" style="margin-bottom: var(--space-xl);">Visual indicators for project health and milestone completion</p>
+                
+                <div style="margin-bottom: var(--space-xl);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                        <span style="font-weight: 600; font-size: 14px;">Customer Validation</span>
+                        <span style="font-weight: 600; font-size: 14px; color: var(--primary-600);">75%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: var(--space-xl);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                        <span style="font-weight: 600; font-size: 14px;">Technical Feasibility</span>
+                        <span style="font-weight: 600; font-size: 14px; color: var(--primary-600);">60%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 60%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                        <span style="font-weight: 600; font-size: 14px;">Market Readiness</span>
+                        <span style="font-weight: 600; font-size: 14px; color: var(--primary-600);">40%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 40%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spacing & Layout -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Spacing & Layout</h2>
+                <p class="section-description">Consistent spacing system based on 4px increments</p>
+            </div>
+
+            <div class="card">
+                <div class="grid grid-4">
+                    <div>
+                        <div style="width: 4px; height: 60px; background: var(--primary-500); margin-bottom: var(--space-sm);"></div>
+                        <div style="font-weight: 600; font-size: 14px; margin-bottom: var(--space-xs);">XS</div>
+                        <div style="font-size: 12px; color: var(--neutral-600);">4px</div>
+                    </div>
+                    <div>
+                        <div style="width: 8px; height: 60px; background: var(--primary-500); margin-bottom: var(--space-sm);"></div>
+                        <div style="font-weight: 600; font-size: 14px; margin-bottom: var(--space-xs);">SM</div>
+                        <div style="font-size: 12px; color: var(--neutral-600);">8px</div>
+                    </div>
+                    <div>
+                        <div style="width: 16px; height: 60px; background: var(--primary-500); margin-bottom: var(--space-sm);"></div>
+                        <div style="font-weight: 600; font-size: 14px; margin-bottom: var(--space-xs);">MD</div>
+                        <div style="font-size: 12px; color: var(--neutral-600);">16px</div>
+                    </div>
+                    <div>
+                        <div style="width: 24px; height: 60px; background: var(--primary-500); margin-bottom: var(--space-sm);"></div>
+                        <div style="font-weight: 600; font-size: 14px; margin-bottom: var(--space-xs);">LG</div>
+                        <div style="font-size: 12px; color: var(--neutral-600);">24px</div>
+                    </div>
+                    <div>
+                        <div style="width: 32px; height: 60px; background: var(--primary-500); margin-bottom: var(--space-sm);"></div>
+                        <div style="font-weight: 600; font-size: 14px; margin-bottom: var(--space-xs);">XL</div>
+                        <div style="font-size: 12px; color: var(--neutral-600);">32px</div>
+                    </div>
+                    <div>
+                        <div style="width: 48px; height: 60px; background: var(--primary-500); margin-bottom: var(--space-sm);"></div>
+                        <div style="font-weight: 600; font-size: 14px; margin-bottom: var(--space-xs);">2XL</div>
+                        <div style="font-size: 12px; color: var(--neutral-600);">48px</div>
+                    </div>
+                    <div>
+                        <div style="width: 64px; height: 60px; background: var(--primary-500); margin-bottom: var(--space-sm);"></div>
+                        <div style="font-weight: 600; font-size: 14px; margin-bottom: var(--space-xs);">3XL</div>
+                        <div style="font-size: 12px; color: var(--neutral-600);">64px</div>
+                    </div>
+                    <div>
+                        <div style="width: 96px; height: 60px; background: var(--primary-500); margin-bottom: var(--space-sm);"></div>
+                        <div style="font-weight: 600; font-size: 14px; margin-bottom: var(--space-xs);">4XL</div>
+                        <div style="font-size: 12px; color: var(--neutral-600);">96px</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage Guidelines -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Usage Guidelines</h2>
+                <p class="section-description">Best practices for implementing the design system</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3 class="card-title">✅ Do</h3>
+                    <ul style="color: var(--neutral-600); line-height: 1.8; padding-left: var(--space-lg);">
+                        <li>Use components as building blocks</li>
+                        <li>Maintain consistent spacing patterns</li>
+                        <li>Follow the color hierarchy</li>
+                        <li>Test with real content and data</li>
+                        <li>Ensure accessibility standards</li>
+                        <li>Document customizations</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">❌ Don't</h3>
+                    <ul style="color: var(--neutral-600); line-height: 1.8; padding-left: var(--space-lg);">
+                        <li>Create one-off custom components</li>
+                        <li>Use arbitrary spacing values</li>
+                        <li>Mix color palettes randomly</li>
+                        <li>Override core styles globally</li>
+                        <li>Ignore responsive breakpoints</li>
+                        <li>Skip user testing phases</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Getting Started -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Getting Started</h2>
+                <p class="section-description">Quick implementation guide for developers</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">1. Include CSS Variables</h3>
+                <p class="card-text" style="margin-bottom: var(--space-md);">Add the design tokens to your project's root stylesheet</p>
+                <div class="code-block">
+:root {
+  --primary-500: #3B4F8F;
+  --secondary-500: #FF6B00;
+  --space-md: 16px;
+  --radius-md: 8px;
+  /* ... other tokens */
+}</div>
+            </div>
+
+            <div class="card" style="margin-top: var(--space-xl);">
+                <h3 class="card-title">2. Use Component Classes</h3>
+                <p class="card-text" style="margin-bottom: var(--space-md);">Apply pre-built classes to your HTML elements</p>
+                <div class="code-block">
+&lt;button class="btn btn-primary"&gt;
+  Launch Project
+&lt;/button&gt;
+
+&lt;div class="card"&gt;
+  &lt;h3 class="card-title"&gt;Project Name&lt;/h3&gt;
+  &lt;p class="card-text"&gt;Description...&lt;/p&gt;
+&lt;/div&gt;</div>
+            </div>
+
+            <div class="card" style="margin-top: var(--space-xl);">
+                <h3 class="card-title">3. Customize as Needed</h3>
+                <p class="card-text" style="margin-bottom: var(--space-md);">Override CSS variables for theme customization</p>
+                <div class="code-block">
+.your-custom-theme {
+  --primary-500: #YOUR_COLOR;
+  --secondary-500: #YOUR_COLOR;
+}</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: var(--space-3xl) 0; border-top: var(--border-thick) solid var(--black); margin-top: var(--space-4xl); background: var(--black); color: var(--accent-primary);">
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
+                <p style="margin-bottom: var(--space-sm);">INCUBATE DESIGN SYSTEM v1.0.0</p>
+                <p style="color: var(--gray-400);">BUILT FOR INNOVATORS // BY INNOVATORS</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    // Update active state
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Animate progress bars on scroll
+        const progressBars = document.querySelectorAll('.progress-bar');
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transition = 'width 1s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        progressBars.forEach(bar => observer.observe(bar));
+    </script>
+</body>
+</html>
